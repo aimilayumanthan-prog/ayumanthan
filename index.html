@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayumanthan</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff5f5;color:#222}
+nav{background:#a00000;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:99}
+.logo{color:#fff;font-size:20px;font-weight:700}
+.logo small{font-size:10px;color:#ffcdd2;display:block}
+.nav-links a{color:#ffcdd2;text-decoration:none;font-size:13px;margin-left:16px}
+.nbtn{padding:6px 16px;background:#fff;color:#a00000;border:none;border-radius:5px;font-weight:700;font-size:12px;cursor:pointer;margin-left:8px}
+.hero{background:linear-gradient(135deg,#b71c1c,#c62828);padding:44px 24px;color:#fff;text-align:center}
+.hero h1{font-size:30px;font-weight:800;margin-bottom:10px}
+.hero p{font-size:14px;color:#ffcdd2;margin-bottom:20px;max-width:560px;margin-left:auto;margin-right:auto}
+.hbtn{padding:10px 24px;border:none;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;margin:4px}
+.stats{background:#c62828;padding:18px 24px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px}
+.stat{text-align:center;color:#fff}
+.stat .n{font-size:22px;font-weight:800}
+.stat .l{font-size:11px;color:#ffcdd2}
+.sbar-wrap{background:#fff;padding:16px 24px;border-bottom:2px solid #ffcdd2;display:flex;justify-content:center}
+.sbar{display:flex;border:2px solid #ef9a9a;border-radius:50px;overflow:hidden;max-width:640px;width:100%}
+.sbar input{flex:1;padding:9px 16px;border:none;outline:none;font-size:14px}
+.sbar button{padding:9px 22px;background:#c62828;color:#fff;border:none;font-weight:700;cursor:pointer}
+.sec{padding:32px 24px}
+.sec-w{background:#fff}
+.sec-p{background:#fff5f5}
+.stitle{text-align:center;margin-bottom:22px}
+.stitle .tag{display:inline-block;background:#ffebee;color:#c62828;font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;border:1px solid #ffcdd2}
+.stitle h2{font-size:22px;font-weight:700;color:#b71c1c}
+.stitle p{color:#888;font-size:13px;margin-top:4px}
+/* BRAND TABS */
+.btabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.btab{padding:6px 14px;border:1.5px solid #ffcdd2;border-radius:50px;font-size:12px;font-weight:700;color:#c62828;background:#fff;cursor:pointer;transition:all .2s}
+.btab:hover,.btab.on{background:#c62828;color:#fff;border-color:#c62828}
+/* BRAND BLOCK */
+.bhead{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ffcdd2;border-radius:8px;padding:10px 16px;margin-bottom:14px}
+.bico{width:36px;height:36px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex-shrink:0}
+.bhead h3{font-size:14px;font-weight:700;color:#b71c1c}
+.bhead p{font-size:11px;color:#999}
+.btag{margin-left:auto;background:#ffebee;color:#c62828;font-size:10px;padding:2px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+/* PRODUCT GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:28px}
+.pc{background:#fff;border:1px solid #ffe0e0;border-radius:9px;overflow:hidden;transition:all .2s;cursor:pointer}
+.pc:hover{box-shadow:0 5px 16px rgba(198,40,40,.14);transform:translateY(-2px);border-color:#ef9a9a}
+.pimg{height:100px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.pi{padding:10px 11px}
+.pcat{font-size:10px;color:#c62828;font-weight:700;text-transform:uppercase;margin-bottom:2px}
+.pi h4{font-size:12px;font-weight:700;color:#222;margin-bottom:2px}
+.pi p{font-size:10px;color:#999;margin-bottom:6px;line-height:1.4}
+.pbg{font-size:10px;background:#ffebee;color:#c62828;border:1px solid #ffcdd2;border-radius:3px;padding:1px 5px;font-weight:700;display:inline-block;margin-bottom:4px}
+.ppr{font-size:13px;font-weight:800;color:#c62828}
+.ppr span{font-size:10px;color:#ccc;text-decoration:line-through;margin-left:3px;font-weight:400}
+.abtn{margin-top:6px;padding:6px;width:100%;background:#ffebee;color:#c62828;border:1px solid #ffcdd2;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer}
+.abtn:hover{background:#c62828;color:#fff}
+/* SERVICES */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.sc{background:#fff;border:1px solid #ffcdd2;border-radius:9px;padding:18px 12px;text-align:center;cursor:pointer;transition:all .2s}
+.sc:hover{border-color:#c62828;transform:translateY(-2px);box-shadow:0 5px 14px rgba(198,40,40,.12)}
+.sc .ico{font-size:28px;margin-bottom:8px}
+.sc h3{font-size:12px;font-weight:700;color:#b71c1c;margin-bottom:3px}
+.sc p{font-size:11px;color:#888}
+/* DOCTORS */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.dc{background:#fff;border:1px solid #ffe0e0;border-radius:10px;padding:18px;text-align:center;transition:all .2s}
+.dc:hover{box-shadow:0 5px 16px rgba(198,40,40,.12);border-color:#ef9a9a}
+.dav{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff}
+.dc h3{font-size:13px;font-weight:700;color:#222}
+.dc .sp{font-size:11px;color:#c62828;font-weight:700;margin:3px 0}
+.dc .ex{font-size:10px;color:#999;margin-bottom:4px}
+.dc .ar{font-size:10px;color:#777;margin-bottom:6px}
+.dc .rt{font-size:11px;color:#f57c00;margin-bottom:8px}
+.cbtn{padding:7px;background:#c62828;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;width:100%}
+.cbtn:hover{background:#b71c1c}
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tc{background:#fff;border:1px solid #ffe0e0;border-radius:9px;padding:18px}
+.stars{color:#f57c00;font-size:12px;margin-bottom:6px}
+.tc p{font-size:13px;color:#555;line-height:1.7;font-style:italic;margin-bottom:10px}
+.rev{display:flex;align-items:center;gap:8px}
+.rav{width:32px;height:32px;border-radius:50%;background:#c62828;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.rn{font-size:12px;font-weight:700;color:#333}
+.rl{font-size:10px;color:#aaa}
+/* APP */
+.app{background:linear-gradient(135deg,#b71c1c,#c62828);padding:36px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#fff;flex-wrap:wrap}
+.app h2{font-size:22px;font-weight:800;margin-bottom:8px}
+.app p{color:#ffcdd2;font-size:13px;margin-bottom:16px}
+.appbtn{padding:9px 18px;background:#fff;color:#a00000;border:none;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;margin-right:8px}
+/* FOOTER */
+footer{background:#4a0000;color:#ffcdd2;padding:32px 24px 16px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;margin-bottom:24px}
+.fg p{font-size:11px;line-height:1.7;opacity:.8;margin-top:6px}
+.fg h4{font-size:12px;font-weight:700;color:#fff;margin-bottom:8px}
+.fg a{display:block;font-size:11px;color:#ffcdd2;text-decoration:none;margin-bottom:5px;opacity:.75}
+.fg a:hover{opacity:1}
+.fb{border-top:1px solid rgba(255,255,255,.15);padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.fb p{font-size:10px;opacity:.6}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .fg{grid-template-columns:1fr 1fr}
+  .app{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Ayumanthan <small>India's Ayurvedic Marketplace</small></div>
+  <div class="nav-links">
+    <a href="#">Home</a><a href="#">Products</a><a href="#">Clinic</a><a href="#">Doctors</a><a href="#">Brands</a>
+  </div>
+  <div>
+    <button class="nbtn" style="background:transparent;color:#fff;border:1.5px solid #fff;">Login</button>
+    <button class="nbtn">Book Consultation</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>🌿 All Ayurvedic Brands, One Platform</h1>
+  <p>Aimil, Dabur, Himalaya, Patanjali, Baidyanath, Zandu & more — expert doctors, genuine medicines, fast delivery.</p>
+  <button class="hbtn" style="background:#fff;color:#a00000;">Shop Products</button>
+  <button class="hbtn" style="background:transparent;color:#fff;border:2px solid #fff;">Consult Doctor</button>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">50+</div><div class="l">Brands</div></div>
+  <div class="stat"><div class="n">5000+</div><div class="l">Products</div></div>
+  <div class="stat"><div class="n">10,000+</div><div class="l">Doctors</div></div>
+  <div class="stat"><div class="n">25L+</div><div class="l">Customers</div></div>
+  <div class="stat"><div class="n">700+</div><div class="l">Cities</div></div>
+</div>
+
+<div class="sbar-wrap">
+  <div class="sbar">
+    <input type="text" placeholder="Search products, brands, doctors...">
+    <button>Search</button>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="sec sec-w">
+  <div class="stitle"><div class="tag">All Products</div><h2>Ayurvedic Products by Brand</h2><p>100% authentic — sourced directly from manufacturers</p></div>
+
+  <div class="btabs">
+    <div class="btab on">All</div><div class="btab">Aimil</div><div class="btab">Dabur</div><div class="btab">Himalaya</div><div class="btab">Patanjali</div><div class="btab">Baidyanath</div><div class="btab">Zandu</div><div class="btab">Charak</div><div class="btab">Kottakkal</div><div class="btab">Sri Sri</div>
+  </div>
+
+  <!-- AIMIL -->
+  <div class="bhead"><div class="bico" style="background:#a00000;">A</div><div><h3>Aimil Pharmaceuticals</h3><p>Est. 1961 · GMP & ISO Certified · AYUSH Approved</p></div><div class="btag">🏆 Featured</div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pimg" style="background:#fff5f5;">🍃</div><div class="pi"><div class="pcat">Diabetes</div><span class="pbg">Bestseller</span><h4>BGR-34</h4><p>Blood glucose regulation</p><div class="ppr">₹275 <span>₹350</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">🌾</div><div class="pi"><div class="pcat">Kidney</div><span class="pbg">Popular</span><h4>Neeri KFT</h4><p>Renal & urinary health</p><div class="ppr">₹320 <span>₹420</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌿</div><div class="pi"><div class="pcat">Liver</div><span class="pbg">Top Pick</span><h4>Amlycure DS</h4><p>Hepatoprotective tonic</p><div class="ppr">₹195 <span>₹250</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fce4ec;">🌺</div><div class="pi"><div class="pcat">Women</div><span class="pbg">New</span><h4>Amycordial</h4><p>Uterine & menstrual health</p><div class="ppr">₹215 <span>₹280</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">💪</div><div class="pi"><div class="pcat">Immunity</div><span class="pbg">Bestseller</span><h4>Chyawanprash Spl.</h4><p>40+ herbs immunity boost</p><div class="ppr">₹299 <span>₹380</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#f3e5f5;">🦴</div><div class="pi"><div class="pcat">Joints</div><span class="pbg">Popular</span><h4>Artho-Vit</h4><p>Joint pain relief</p><div class="ppr">₹340 <span>₹430</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🧠</div><div class="pi"><div class="pcat">Brain</div><span class="pbg">Recommended</span><h4>Mentat</h4><p>Memory & focus</p><div class="ppr">₹260 <span>₹330</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#ffebee;">❤️</div><div class="pi"><div class="pcat">Heart</div><span class="pbg">Popular</span><h4>Abana</h4><p>Cardioprotective formula</p><div class="ppr">₹290 <span>₹365</span></div><button class="abtn">+ Cart</button></div></div>
+  </div>
+
+  <!-- DABUR -->
+  <div class="bhead"><div class="bico" style="background:#e65100;">D</div><div><h3>Dabur India Ltd.</h3><p>Est. 1884 · 140 years of trust</p></div><div class="btag">⭐ Top Brand</div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">🍯</div><div class="pi"><div class="pcat">Immunity</div><span class="pbg">Iconic</span><h4>Dabur Chyawanprash</h4><p>India's No.1 immunity booster</p><div class="ppr">₹285 <span>₹340</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌿</div><div class="pi"><div class="pcat">Digestive</div><span class="pbg">Bestseller</span><h4>Dabur Hajmola</h4><p>Post-meal digestive candy</p><div class="ppr">₹45 <span>₹60</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">🫁</div><div class="pi"><div class="pcat">Respiratory</div><span class="pbg">Popular</span><h4>Dabur Honitus</h4><p>Herbal cough syrup</p><div class="ppr">₹135 <span>₹170</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fce4ec;">🌺</div><div class="pi"><div class="pcat">Hair</div><span class="pbg">Popular</span><h4>Dabur Amla Oil</h4><p>Amla hair strengthener</p><div class="ppr">₹195 <span>₹240</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff5f5;">🦷</div><div class="pi"><div class="pcat">Oral</div><span class="pbg">Bestseller</span><h4>Dabur Red Paste</h4><p>13-herb toothpaste</p><div class="ppr">₹115 <span>₹140</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌱</div><div class="pi"><div class="pcat">Liver</div><span class="pbg">Recommended</span><h4>Dabur Livotrit Plus</h4><p>Liver detox formula</p><div class="ppr">₹180 <span>₹225</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">💊</div><div class="pi"><div class="pcat">Diabetes</div><span class="pbg">New</span><h4>Dabur Madhuvaani</h4><p>Blood sugar management</p><div class="ppr">₹240 <span>₹300</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#f3e5f5;">🧴</div><div class="pi"><div class="pcat">Skin</div><span class="pbg">Popular</span><h4>Dabur Gulabari</h4><p>Pure rose water</p><div class="ppr">₹99 <span>₹130</span></div><button class="abtn">+ Cart</button></div></div>
+  </div>
+
+  <!-- HIMALAYA -->
+  <div class="bhead"><div class="bico" style="background:#1b5e20;">H</div><div><h3>Himalaya Drug Company</h3><p>Est. 1930 · 100+ countries</p></div><div class="btag">🌍 Global Brand</div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌿</div><div class="pi"><div class="pcat">Liver</div><span class="pbg">No.1</span><h4>Liv.52</h4><p>World's trusted liver supplement</p><div class="ppr">₹175 <span>₹220</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fce4ec;">🌸</div><div class="pi"><div class="pcat">Skin</div><span class="pbg">Bestseller</span><h4>Neem Face Wash</h4><p>Neem & turmeric cleanser</p><div class="ppr">₹175 <span>₹210</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">💊</div><div class="pi"><div class="pcat">Stress</div><span class="pbg">Popular</span><h4>Ashwagandha</h4><p>Adaptogen for stress & energy</p><div class="ppr">₹220 <span>₹280</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">🦷</div><div class="pi"><div class="pcat">Oral</div><span class="pbg">Recommended</span><h4>Botanique</h4><p>Complete herbal toothpaste</p><div class="ppr">₹160 <span>₹195</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#f3e5f5;">💆</div><div class="pi"><div class="pcat">Hair</div><span class="pbg">Bestseller</span><h4>Anti-Dandruff Shampoo</h4><p>Tea tree & rosemary</p><div class="ppr">₹190 <span>₹235</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff5f5;">🦴</div><div class="pi"><div class="pcat">Joints</div><span class="pbg">Bestseller</span><h4>Rumalaya Forte</h4><p>Joint & muscle pain relief</p><div class="ppr">₹235 <span>₹295</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">🫁</div><div class="pi"><div class="pcat">Respiratory</div><span class="pbg">Popular</span><h4>Bresol</h4><p>Allergy & respiratory relief</p><div class="ppr">₹200 <span>₹250</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌱</div><div class="pi"><div class="pcat">Immunity</div><span class="pbg">Popular</span><h4>Tulsi</h4><p>Holy basil immunity capsules</p><div class="ppr">₹145 <span>₹185</span></div><button class="abtn">+ Cart</button></div></div>
+  </div>
+
+  <!-- PATANJALI -->
+  <div class="bhead"><div class="bico" style="background:#f57f17;">P</div><div><h3>Patanjali Ayurved</h3><p>Est. 2006 · India's fastest growing brand</p></div><div class="btag">🇮🇳 Made in India</div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">🍯</div><div class="pi"><div class="pcat">Immunity</div><span class="pbg">Popular</span><h4>Patanjali Chyawanprash</h4><p>50+ herbs Awaleha</p><div class="ppr">₹240 <span>₹300</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌿</div><div class="pi"><div class="pcat">Digestive</div><span class="pbg">Bestseller</span><h4>Divya Triphala Churna</h4><p>Bowel cleanse & detox</p><div class="ppr">₹90 <span>₹120</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fce4ec;">🌸</div><div class="pi"><div class="pcat">Skin</div><span class="pbg">Popular</span><h4>Aloe Vera Gel</h4><p>Pure aloe for skin & hair</p><div class="ppr">₹75 <span>₹100</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">💊</div><div class="pi"><div class="pcat">Diabetes</div><span class="pbg">Recommended</span><h4>Madhunashini Vati</h4><p>Anti-diabetic tablets</p><div class="ppr">₹160 <span>₹200</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff5f5;">🦷</div><div class="pi"><div class="pcat">Oral</div><span class="pbg">Bestseller</span><h4>Dant Kanti</h4><p>Complete herbal toothpaste</p><div class="ppr">₹85 <span>₹110</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#f3e5f5;">💆</div><div class="pi"><div class="pcat">Hair</div><span class="pbg">Popular</span><h4>Kesh Kanti</h4><p>Natural hair wash</p><div class="ppr">₹95 <span>₹125</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌱</div><div class="pi"><div class="pcat">Liver</div><span class="pbg">Recommended</span><h4>Divya Liv-D-38</h4><p>Liver health tonic</p><div class="ppr">₹130 <span>₹165</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">🧴</div><div class="pi"><div class="pcat">Nutrition</div><span class="pbg">Bestseller</span><h4>Nutrela Protein</h4><p>Plant-based protein powder</p><div class="ppr">₹440 <span>₹550</span></div><button class="abtn">+ Cart</button></div></div>
+  </div>
+
+  <!-- BAIDYANATH -->
+  <div class="bhead"><div class="bico" style="background:#4a148c;">B</div><div><h3>Shree Baidyanath Ayurved</h3><p>Est. 1917 · Classical formulations · 700+ products</p></div><div class="btag">📜 Classical</div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pimg" style="background:#f3e5f5;">🌿</div><div class="pi"><div class="pcat">Vitality</div><span class="pbg">Iconic</span><h4>Shilajit</h4><p>Pure shilajit — stamina & energy</p><div class="ppr">₹395 <span>₹490</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🍃</div><div class="pi"><div class="pcat">Digestive</div><span class="pbg">Popular</span><h4>Mahasudarshan Churna</h4><p>Fever & infection formula</p><div class="ppr">₹145 <span>₹185</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">🧠</div><div class="pi"><div class="pcat">Brain</div><span class="pbg">Recommended</span><h4>Brahmi Vati</h4><p>Memory & concentration</p><div class="ppr">₹185 <span>₹235</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fce4ec;">🌺</div><div class="pi"><div class="pcat">Women</div><span class="pbg">Popular</span><h4>Ashokarishta</h4><p>Menstrual health tonic</p><div class="ppr">₹170 <span>₹215</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff5f5;">❤️</div><div class="pi"><div class="pcat">Heart</div><span class="pbg">Classic</span><h4>Arjunarishta</h4><p>Cardiac strength tonic</p><div class="ppr">₹175 <span>₹220</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🦴</div><div class="pi"><div class="pcat">Joints</div><span class="pbg">Bestseller</span><h4>Mahanarayan Tel</h4><p>Joint & muscle pain oil</p><div class="ppr">₹235 <span>₹295</span></div><button class="abtn">+ Cart</button></div></div>
+  </div>
+
+  <!-- ZANDU -->
+  <div class="bhead"><div class="bico" style="background:#c62828;">Z</div><div><h3>Zandu Pharmaceutical</h3><p>Est. 1910 · Emami Group</p></div><div class="btag">💊 Pain Expert</div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pimg" style="background:#ffebee;">🔥</div><div class="pi"><div class="pcat">Pain</div><span class="pbg">No.1</span><h4>Zandu Balm</h4><p>Fast headache & body pain relief</p><div class="ppr">₹65 <span>₹85</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">💊</div><div class="pi"><div class="pcat">Immunity</div><span class="pbg">Bestseller</span><h4>Zandu Chyawanprash</h4><p>Power immunity formula</p><div class="ppr">₹255 <span>₹320</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌿</div><div class="pi"><div class="pcat">Digestive</div><span class="pbg">Popular</span><h4>Pancharishta</h4><p>5-herb digestive tonic</p><div class="ppr">₹165 <span>₹205</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">🦴</div><div class="pi"><div class="pcat">Joints</div><span class="pbg">Recommended</span><h4>Ortho Vedic Oil</h4><p>Deep action joint oil</p><div class="ppr">₹295 <span>₹370</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fce4ec;">🌺</div><div class="pi"><div class="pcat">Women</div><span class="pbg">Popular</span><h4>Sona Chandi</h4><p>Women's energy tonic</p><div class="ppr">₹310 <span>₹390</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff5f5;">🍃</div><div class="pi"><div class="pcat">Vitality</div><span class="pbg">Recommended</span><h4>Vigorex</h4><p>Male vitality supplement</p><div class="ppr">₹340 <span>₹425</span></div><button class="abtn">+ Cart</button></div></div>
+  </div>
+
+  <!-- CHARAK -->
+  <div class="bhead"><div class="bico" style="background:#00695c;">C</div><div><h3>Charak Pharma</h3><p>Est. 1947 · Research-driven Ayurveda</p></div><div class="btag">🔬 Research-Based</div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pimg" style="background:#e0f2f1;">🌿</div><div class="pi"><div class="pcat">Liver</div><span class="pbg">Bestseller</span><h4>Livomyn</h4><p>Liver detox tablet</p><div class="ppr">₹195 <span>₹245</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">🦴</div><div class="pi"><div class="pcat">Joints</div><span class="pbg">Recommended</span><h4>Rheumartho</h4><p>Arthritis & inflammation</p><div class="ppr">₹265 <span>₹330</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌺</div><div class="pi"><div class="pcat">Women</div><span class="pbg">Popular</span><h4>M2 Tone</h4><p>Female hormonal health</p><div class="ppr">₹245 <span>₹305</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">🧠</div><div class="pi"><div class="pcat">Brain</div><span class="pbg">Bestseller</span><h4>Memorin</h4><p>Memory & cognitive enhancer</p><div class="ppr">₹280 <span>₹350</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fce4ec;">❤️</div><div class="pi"><div class="pcat">Heart</div><span class="pbg">Popular</span><h4>Cardostab</h4><p>Cardiac health tonic</p><div class="ppr">₹310 <span>₹385</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#f3e5f5;">💊</div><div class="pi"><div class="pcat">Skin</div><span class="pbg">Popular</span><h4>Dermicool</h4><p>Prickly heat powder</p><div class="ppr">₹115 <span>₹145</span></div><button class="abtn">+ Cart</button></div></div>
+  </div>
+
+  <!-- KOTTAKKAL -->
+  <div class="bhead"><div class="bico" style="background:#1565c0;">K</div><div><h3>Kottakkal Arya Vaidya Sala</h3><p>Est. 1902 · Kerala classical Ayurveda</p></div><div class="btag">🌿 Kerala Classical</div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">🫚</div><div class="pi"><div class="pcat">Panchakarma</div><span class="pbg">Classic</span><h4>Dhanwantaram Oil</h4><p>Abhyanga massage oil</p><div class="ppr">₹380 <span>₹470</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">🌿</div><div class="pi"><div class="pcat">Digestive</div><span class="pbg">Popular</span><h4>Indukantham Kashayam</h4><p>Classical digestive tonic</p><div class="ppr">₹220 <span>₹275</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff5f5;">🦴</div><div class="pi"><div class="pcat">Joints</div><span class="pbg">Bestseller</span><h4>Murivenna Oil</h4><p>Wound & fracture healing</p><div class="ppr">₹290 <span>₹360</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#f3e5f5;">💊</div><div class="pi"><div class="pcat">Brain</div><span class="pbg">Recommended</span><h4>Brahmi Ghritam</h4><p>Medicated ghee for brain</p><div class="ppr">₹450 <span>₹560</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e0f2f1;">🫁</div><div class="pi"><div class="pcat">Detox</div><span class="pbg">Classic</span><h4>Triphala Churnam</h4><p>Classical detox formula</p><div class="ppr">₹145 <span>₹185</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">🌾</div><div class="pi"><div class="pcat">Respiratory</div><span class="pbg">Popular</span><h4>Vasarishtam</h4><p>Lung health arishtam</p><div class="ppr">₹195 <span>₹245</span></div><button class="abtn">+ Cart</button></div></div>
+  </div>
+
+  <!-- SRI SRI -->
+  <div class="bhead"><div class="bico" style="background:#ff6f00;">S</div><div><h3>Sri Sri Tattva</h3><p>Art of Living Foundation · Organic wellness</p></div><div class="btag">🕊️ Holistic</div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pimg" style="background:#fff8e1;">🌿</div><div class="pi"><div class="pcat">Immunity</div><span class="pbg">Popular</span><h4>Sri Sri Chyawanprash</h4><p>Organic — sugar-free option</p><div class="ppr">₹310 <span>₹390</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e8f5e9;">💊</div><div class="pi"><div class="pcat">Stress</div><span class="pbg">Bestseller</span><h4>Sri Sri Ashwagandha</h4><p>Organic stress adaptogen</p><div class="ppr">₹275 <span>₹345</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#e3f2fd;">🍵</div><div class="pi"><div class="pcat">Detox</div><span class="pbg">Popular</span><h4>Wellness Tea</h4><p>Tulsi & ginger herbal blend</p><div class="ppr">₹195 <span>₹245</span></div><button class="abtn">+ Cart</button></div></div>
+    <div class="pc"><div class="pimg" style="background:#fce4ec;">🌺</div><div class="pi"><div class="pcat">Skin</div><span class="pbg">Recommended</span><h4>Kumkumadi Oil</h4><p>Saffron face oil for glow</p><div class="ppr">₹395 <span>₹490</span></div><button class="abtn">+ Cart</button></div></div>
+  </div>
+
+</div><!-- END PRODUCTS -->
+
+<!-- SERVICES -->
+<div class="sec sec-p">
+  <div class="stitle"><div class="tag">Aimil Health Clinic</div><h2>Clinic Services</h2><p>Holistic Ayurvedic care under one roof</p></div>
+  <div class="sgrid">
+    <div class="sc"><div class="ico">🩺</div><h3>OPD Consultation</h3><p>In-person & online Vaidya</p></div>
+    <div class="sc"><div class="ico">🧖</div><h3>Panchakarma</h3><p>Detox & rejuvenation</p></div>
+    <div class="sc"><div class="ico">🌿</div><h3>Herbal Nutrition</h3><p>Diet counselling</p></div>
+    <div class="sc"><div class="ico">🧘</div><h3>Yoga & Meditation</h3><p>Mind-body wellness</p></div>
+    <div class="sc"><div class="ico">🧪</div><h3>Nadi Pariksha</h3><p>Pulse diagnosis</p></div>
+    <div class="sc"><div class="ico">💆</div><h3>Abhyanga Massage</h3><p>Medicated oil therapy</p></div>
+    <div class="sc"><div class="ico">🫁</div><h3>Respiratory Care</h3><p>Nasya & breathing</p></div>
+    <div class="sc"><div class="ico">❤️</div><h3>Cardiac Wellness</h3><p>Heart health care</p></div>
+  </div>
+</div>
+
+<!-- DOCTORS -->
+<div class="sec sec-w">
+  <div class="stitle"><div class="tag">Aimil Health Clinic</div><h2>Our Ayurvedic Doctors</h2><p>Expert Vaidyas — consult online or in-person</p></div>
+  <div class="dgrid">
+    <div class="dc"><div class="dav" style="background:#a00000;">AK</div><h3>Dr. Anil Kumar</h3><div class="sp">Senior Ayurvedic Consultant</div><div class="ex">25+ yrs · BAMS, MD Ayurveda</div><div class="ar">Diabetes, Lifestyle Disorders</div><div class="rt">★★★★★ 4.9 (610)</div><button class="cbtn">Book Now</button></div>
+    <div class="dc"><div class="dav" style="background:#c62828;">RS</div><h3>Dr. Rekha Sharma</h3><div class="sp">Gynaecology & Women's Health</div><div class="ex">20+ yrs · BAMS, MD Striroga</div><div class="ar">PCOS, Menstrual, Fertility</div><div class="rt">★★★★★ 4.9 (542)</div><button class="cbtn">Book Now</button></div>
+    <div class="dc"><div class="dav" style="background:#bf360c;">VP</div><h3>Dr. Vikas Pandey</h3><div class="sp">Panchakarma Specialist</div><div class="ex">18+ yrs · BAMS, MD Panchakarma</div><div class="ar">Detox, Obesity, Skin</div><div class="rt">★★★★★ 4.8 (478)</div><button class="cbtn">Book Now</button></div>
+    <div class="dc"><div class="dav" style="background:#4a148c;">SM</div><h3>Dr. Sanjay Mishra</h3><div class="sp">Kidney & Urological Health</div><div class="ex">16+ yrs · BAMS, MD Kayachikitsa</div><div class="ar">CKD, Kidney Stones, UTI</div><div class="rt">★★★★★ 4.8 (390)</div><button class="cbtn">Book Now</button></div>
+    <div class="dc"><div class="dav" style="background:#1565c0;">PG</div><h3>Dr. Prachi Gupta</h3><div class="sp">Skin & Hair Disorders</div><div class="ex">14+ yrs · BAMS, MD Agadtantra</div><div class="ar">Psoriasis, Acne, Hair Fall</div><div class="rt">★★★★★ 4.9 (415)</div><button class="cbtn">Book Now</button></div>
+    <div class="dc"><div class="dav" style="background:#00695c;">NK</div><h3>Dr. Naveen Kumar</h3><div class="sp">Orthopaedics & Joint Care</div><div class="ex">15+ yrs · BAMS, MD Shalya</div><div class="ar">Arthritis, Back Pain, Spondylitis</div><div class="rt">★★★★★ 4.8 (362)</div><button class="cbtn">Book Now</button></div>
+    <div class="dc"><div class="dav" style="background:#e65100;">MT</div><h3>Dr. Meena Tripathi</h3><div class="sp">Respiratory & Allergy</div><div class="ex">12+ yrs · BAMS, MD Kayachikitsa</div><div class="ar">Asthma, Sinusitis, Rhinitis</div><div class="rt">★★★★☆ 4.7 (298)</div><button class="cbtn">Book Now</button></div>
+    <div class="dc"><div class="dav" style="background:#6a1b9a;">RB</div><h3>Dr. Rakesh Bhatia</h3><div class="sp">Neurology & Brain Health</div><div class="ex">17+ yrs · BAMS, MD Manas Roga</div><div class="ar">Stress, Anxiety, Migraine</div><div class="rt">★★★★★ 4.9 (503)</div><button class="cbtn">Book Now</button></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="sec sec-p">
+  <div class="stitle"><div class="tag">Patient Stories</div><h2>What Our Patients Say</h2></div>
+  <div class="tgrid">
+    <div class="tc"><div class="stars">★★★★★</div><p>"BGR-34 changed my life. Blood sugar under control for a year with zero side effects!"</p><div class="rev"><div class="rav">SK</div><div><div class="rn">Suresh Kumar</div><div class="rl">Delhi · Verified Patient</div></div></div></div>
+    <div class="tc"><div class="stars">★★★★★</div><p>"Himalaya Liv.52 and Dabur Chyawanprash together transformed my immunity. Highly recommended!"</p><div class="rev"><div class="rav">RP</div><div><div class="rn">Rekha Patel</div><div class="rl">Mumbai · Verified Buyer</div></div></div></div>
+    <div class="tc"><div class="stars">★★★★★</div><p>"Got Neeri KFT, Zandu Pancharishta and Patanjali products all in one order. Amazing platform!"</p><div class="rev"><div class="rav">AM</div><div><div class="rn">Arvind Mehta</div><div class="rl">Ahmedabad · Verified Buyer</div></div></div></div>
+  </div>
+</div>
+
+<!-- APP BANNER -->
+<div class="app">
+  <div>
+    <h2>Download the Ayumanthan App</h2>
+    <p>Shop all Ayurvedic brands, consult doctors & track health on the go.</p>
+    <button class="appbtn">🍎 App Store</button>
+    <button class="appbtn">🤖 Google Play</button>
+  </div>
+  <div style="font-size:72px;">📱</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div><div style="font-size:18px;font-weight:700;color:#fff;">Ayumanthan</div><p>India's Ayurvedic marketplace — Aimil, Dabur, Himalaya, Patanjali, Baidyanath, Zandu, Charak, Kottakkal & more.</p></div>
+    <div><h4>Top Brands</h4><a href="#">Aimil</a><a href="#">Dabur</a><a href="#">Himalaya</a><a href="#">Patanjali</a><a href="#">Baidyanath</a></div>
+    <div><h4>Categories</h4><a href="#">Diabetes Care</a><a href="#">Liver & Kidney</a><a href="#">Joint & Bone</a><a href="#">Women's Health</a><a href="#">Immunity</a></div>
+    <div><h4>Help</h4><a href="#">Find a Doctor</a><a href="#">Book Appointment</a><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Contact</a></div>
+  </div>
+  <div class="fb">
+    <p>© 2025 Ayumanthan. All rights reserved.</p>
+    <p>🌿 50+ Brands · Pan-India Delivery</p>
+  </div>
+</footer>
+
+</body>
+</html>
