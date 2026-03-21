@@ -1,16 +1,26 @@
 function launchApp() {
     if (splashDone) return;
     splashDone = true;
+
     const splash = document.getElementById('splash');
-    // Start fade-out animation of the splash screen
+
+    // Start fade-out animation of splash
     splash.classList.add('hide');
-    // After animation finishes, hide splash fully
-    setTimeout(() => { 
+
+    // Wait for the fade-out animation to finish (850 ms)
+    setTimeout(() => {
+
+        // Fully remove splash from the screen
         splash.style.display = 'none';
-        // ⭐ AUTO‑OPEN MAIN WEBSITE (HOME PAGE) AFTER 3 SECONDS ⭐
+
+        // ⭐ AFTER splash disappears, wait 3 seconds, then open HOME ⭐
         setTimeout(() => {
-            goTo('home');  
+            // Make sure goTo() exists before calling
+            if (typeof goTo === "function") {
+                goTo('home'); 
+            }
         }, 3000);
+
     }, 850);
 }
 <!DOCTYPE html>
