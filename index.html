@@ -1,3 +1,23 @@
+function launchApp() {
+    if (splashDone) return;
+    splashDone = true;
+
+    const splash = document.getElementById('splash');
+
+    // Start fade-out animation of the splash screen
+    splash.classList.add('hide');
+
+    // After animation finishes, hide splash fully
+    setTimeout(() => { 
+        splash.style.display = 'none';
+
+        // ⭐ AUTO‑OPEN MAIN WEBSITE (HOME PAGE) AFTER 3 SECONDS ⭐
+        setTimeout(() => {
+            goTo('home');  
+        }, 3000);
+
+    }, 850);
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
